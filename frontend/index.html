@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SignSense AI — Real-Time ASL Tutor</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <h1>SignSense <span>AI</span></h1>
+      </div>
+      <div class="topbar-controls">
+        <div class="mode-switch">
+          <button id="practiceModeBtn" class="mode-btn active">
+            Practice Mode
+          </button>
+          <button id="testModeBtn" class="mode-btn">Test Mode (82%+)</button>
+        </div>
+        <div class="stats-pill" id="globalStats">
+          Mastered: 0 / 5 • Avg Best: 0%
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar">
+        <h2>Sign Curriculum</h2>
+        <div id="signList" class="sign-list"></div>
+
+        <div class="custom-box">
+          <h3>+ Record Custom Sign</h3>
+          <input
+            type="text"
+            id="customSignName"
+            placeholder="e.g., My Name / Good Morning"
+          />
+          <button id="recordCustomBtn" class="btn secondary">
+            Record 30-Frame Sample
+          </button>
+          <p id="customStatus" class="muted"></p>
+        </div>
+      </aside>
+
+      <section class="stage-card">
+        <div class="stage-header">
+          <div>
+            <span id="signDifficulty" class="badge">Beginner</span>
+            <h2 id="currentSignTitle">Hello</h2>
+          </div>
+          <div class="controls">
+            <button id="ghostToggleBtn" class="btn ghost active-toggle">
+              Ghost Target: ON
+            </button>
+            <button id="voiceToggleBtn" class="btn ghost">
+              Voice Coach: OFF
+            </button>
+            <button id="toggleCamBtn" class="btn primary">Start Camera</button>
+            <button id="resetBufferBtn" class="btn ghost">Reset</button>
+          </div>
+        </div>
+
+        <p id="signTip" class="instruction-banner">
+          Keep shoulders level, raise your signing hand near forehead/temple
+          height, and sweep outward smoothly.
+        </p>
+
+        <div class="video-wrapper">
+          <video id="webcam" autoplay playsinline muted></video>
+          <canvas id="overlay"></canvas>
+          <div class="hud-overlay">
+            <div class="score-ring" id="scoreDisplay">--%</div>
+            <div class="hud-status" id="hudStatus">Camera Offline</div>
+          </div>
+        </div>
+        <div class="demo-controls">
+          <label class="demo-toggle">
+            <input type="checkbox" id="toggleDemoPic" />
+            <span>Show Demo Picture</span>
+          </label>
+        </div>
+
+        <div id="demoPicContainer" class="demo-pic-box hidden">
+          <img id="demoPicImg" src="" alt="Sign language demo reference" />
+          <p id="demoPicCaption"></p>
+        </div>
+
+        <div class="bottom-grid">
+          <div class="feedback-panel">
+            <h3>AI Posture & Form Coach</h3>
+            <ul id="feedbackList">
+              <li>
+                Click <strong>Start Camera</strong> to begin real-time posture,
+                joint & sign tracking.
+              </li>
+            </ul>
+          </div>
+
+          <div class="posture-panel">
+            <h3>Form Breakdown</h3>
+            <div class="metric-row">
+              <span>Shoulder Posture</span>
+              <strong id="mPosture">--%</strong>
+            </div>
+            <div class="metric-row">
+              <span>Signing Zone</span>
+              <strong id="mZone">--%</strong>
+            </div>
+            <div class="metric-row">
+              <span>Hand Clarity</span>
+              <strong id="mHand">--%</strong>
+            </div>
+            <div class="metric-row">
+              <span>Motion Smoothness</span>
+              <strong id="mSmooth">--%</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

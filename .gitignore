@@ -1,0 +1,20 @@
+# Python & Virtual Environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Large Datasets & Raw Videos (Too large for GitHub)
+backend/data/wlasl_raw/
+*.mp4
+*.zip
+
+# Optional: Ignore large binary artifacts if >50MB
+# backend/data/*.npy
+# backend/*.pt
+
+# macOS & IDE
+.DS_Store
+.vscode/
+.idea/

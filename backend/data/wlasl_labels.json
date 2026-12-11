@@ -1,0 +1,22 @@
+{
+  "before": 0,
+  "thin": 1,
+  "cool": 2,
+  "drink": 3,
+  "go": 4,
+  "computer": 5,
+  "who": 6,
+  "cousin": 7,
+  "help": 8,
+  "candy": 9,
+  "thanksgiving": 10,
+  "bed": 11,
+  "bowling": 12,
+  "tall": 13,
+  "accident": 14,
+  "short": 15,
+  "trade": 16,
+  "yes": 17,
+  "what": 18,
+  "later": 19
+}
